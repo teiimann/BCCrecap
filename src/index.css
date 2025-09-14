@@ -1,0 +1,311 @@
+@import url('https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,100..900;1,100..900&family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SmartBank Advisor Design System - Modern Banking Aesthetics */
+
+@layer base {
+  :root {
+    /* Dark Theme - #3a3a3a with #00aa72 accents */
+    --background: 0 0% 22.7%;
+    --foreground: 0 0% 98%;
+    
+    --card: 0 0% 15%;
+    --card-foreground: 0 0% 98%;
+    
+    --popover: 0 0% 15%;
+    --popover-foreground: 0 0% 98%;
+    
+    /* Primary - Exact #3a3a3a */
+    --primary: 0 0% 22.7%;
+    --primary-foreground: 0 0% 98%;
+    
+    /* Accent - Exact #00aa72 */  
+    --accent: 157 100% 33.3%;
+    --accent-foreground: 0 0% 100%;
+    --accent-glow: 157 100% 33.3% / 0.3;
+    
+    /* Dark secondary tones */
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 90%;
+    
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 75%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 0 0% 30%;
+    --input: 0 0% 25%;
+    --ring: 157 100% 33.3%;
+    
+    --radius: 0.75rem;
+    
+    /* Advanced Banking Design Tokens */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary)) 60%, hsl(var(--accent)) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(0 0% 98%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(157 100% 40%) 100%);
+    --shadow-card: 0 10px 40px -10px hsl(var(--primary) / 0.15);
+    --shadow-card-hover: 0 20px 60px -10px hsl(var(--primary) / 0.25);
+    --shadow-accent: 0 10px 40px -10px hsl(var(--accent) / 0.4);
+    --shadow-glow: 0 0 50px hsl(var(--accent) / 0.3);
+    
+    /* Animation tokens */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    /* Typography scale */
+    --font-size-hero: clamp(2.5rem, 8vw, 4rem);
+    --font-size-heading: clamp(1.8rem, 5vw, 2.5rem);
+    --font-size-subheading: clamp(1.1rem, 3vw, 1.25rem);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Overpass', 'Prompt', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    scroll-behavior: smooth;
+  }
+}
+
+/* Advanced Banking Component Utilities with Animations */
+@layer components {
+  .hero-gradient {
+    background: var(--gradient-hero);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hero-gradient::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    animation: shine 3s infinite;
+  }
+  
+  .card-banking {
+    @apply bg-card rounded-xl transition-[var(--transition-smooth)];
+    box-shadow: var(--shadow-card);
+    transform-style: preserve-3d;
+  }
+  
+  .card-banking:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-8px) rotateX(2deg);
+  }
+  
+  .btn-hero {
+    @apply bg-accent text-accent-foreground px-8 py-4 rounded-xl font-semibold relative overflow-hidden;
+    box-shadow: var(--shadow-accent);
+    transition: var(--transition-bounce);
+    background: var(--gradient-accent);
+  }
+  
+  .btn-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: var(--transition-smooth);
+  }
+  
+  .btn-hero:hover::before {
+    left: 100%;
+  }
+  
+  .btn-hero:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .text-hero {
+    font-size: var(--font-size-hero);
+    @apply font-bold leading-tight;
+  }
+  
+  .text-heading {
+    font-size: var(--font-size-heading);
+    @apply font-bold leading-tight;
+  }
+  
+  .text-subheading {
+    font-size: var(--font-size-subheading);
+    @apply text-muted-foreground leading-relaxed;
+  }
+  
+  .parallax-slow { transform: translateY(var(--parallax-slow, 0)); }
+  .parallax-medium { transform: translateY(var(--parallax-medium, 0)); }
+  .parallax-fast { transform: translateY(var(--parallax-fast, 0)); }
+  
+  .banking-card-3d {
+    transform-style: preserve-3d;
+    transition: var(--transition-smooth);
+    backface-visibility: hidden;
+  }
+  
+  .banking-card-3d:hover {
+    transform: perspective(1000px) rotateX(10deg) rotateY(10deg) translateZ(50px);
+  }
+  
+  .stats-counter {
+    @apply font-bold text-2xl text-accent;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .section-spacing {
+    @apply py-20 lg:py-32;
+  }
+  
+  .slide-in-left {
+    animation: slideInLeft 0.8s ease-out;
+  }
+  
+  .slide-in-right {
+    animation: slideInRight 0.8s ease-out;
+  }
+  
+  .fade-in-up {
+    animation: fadeInUp 0.8s ease-out;
+  }
+  
+  .bounce-in {
+    animation: bounceIn 1s ease-out;
+  }
+  
+  .rotate-in {
+    animation: rotateIn 0.8s ease-out;
+  }
+  
+  .scale-bounce {
+    animation: scaleBounce 0.6s ease-out;
+  }
+  
+  .glow-pulse {
+    animation: glowPulse 2s ease-in-out infinite alternate;
+  }
+  
+  .floating {
+    animation: floating 3s ease-in-out infinite;
+  }
+  
+  .tilt-hover:hover {
+    transform: perspective(1000px) rotateX(5deg) rotateY(5deg) scale(1.02);
+    transition: var(--transition-smooth);
+  }
+}
+
+@keyframes shine {
+  0% { left: -100%; }
+  50% { left: -100%; }
+  100% { left: 100%; }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounceIn {
+  0% { opacity: 0; transform: scale(0.3); }
+  50% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes rotateIn {
+  from { opacity: 0; transform: rotate(-180deg) scale(0.5); }
+  to { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+
+@keyframes scaleBounce {
+  0% { transform: scale(0.8); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes glowPulse {
+  from { box-shadow: 0 0 20px hsl(var(--accent) / 0.5); }
+  to { box-shadow: 0 0 40px hsl(var(--accent) / 0.8), 0 0 60px hsl(var(--accent) / 0.4); }
+}
+
+@keyframes floating {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
